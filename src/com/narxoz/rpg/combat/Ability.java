@@ -29,12 +29,11 @@ package com.narxoz.rpg.combat;
  * - Ability clone()   <-- Critical for Prototype pattern!
  */
 public interface Ability {
+    String getName();
+    AbilityType getType();
+    int getPower();
+    String getDescription();
 
-    // TODO: Define ability behavior methods
-    // Consider:
-    // - String getName()
-    // - int getDamage()
-    // - String getDescription()
-    // - Ability clone()  <-- IMPORTANT for deep copying!
+    Ability copy();
 
 }

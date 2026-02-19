@@ -1,5 +1,5 @@
 package com.narxoz.rpg.factory;
-
+import com.narxoz.rpg.enemy.AIBehavior;
 import com.narxoz.rpg.combat.Ability;
 import com.narxoz.rpg.loot.LootTable;
 

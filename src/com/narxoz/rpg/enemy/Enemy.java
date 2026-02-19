@@ -3,6 +3,8 @@ package com.narxoz.rpg.enemy;
 import com.narxoz.rpg.combat.Ability;
 import com.narxoz.rpg.loot.LootTable;
 
+
+import java.util.Map;
 import java.util.List;
 
 /**
@@ -59,31 +61,29 @@ import java.util.List;
  *   - How do you allow Prototype to modify cloned stats?
  */
 public interface Enemy {
+    // Basic
+    String getName();
+    int getHealth();
+    int getDamage();
+    int getDefense();
+    int getSpeed();
 
-    // TODO: Define core stat methods
-    // - String getName()
-    // - int getHealth()
-    // - int getDamage()
-    // - int getDefense()
-    // - int getSpeed()
+    String getElement();
+    String getAIBehavior();
 
-    // TODO: Define ability methods
-    // - List<Ability> getAbilities()
+    List<Ability> getAbilities();
+    LootTable getLootTable();
 
-    // TODO: Define loot methods
-    // - LootTable getLootTable()
+    Map<Integer, Integer> getPhases();
 
-    // TODO: Define display method
-    // - void displayInfo()   (shows all stats, abilities, loot)
+    void displayInfo();
 
-    // TODO: Define clone method for Prototype pattern
-    // - Enemy clone()
-    //
-    // CRITICAL: This must perform DEEP COPY!
-    // If you do shallow copy, cloned enemies will share ability
-    // and loot references with the original — causing bugs!
-    //
-    // Test your clone: modify the clone's abilities.
-    // Does the original change? If yes → your copy is too shallow!
+    Enemy copy();
 
+    void multiplyStats(double multiplier);
+    void addAbility(Ability ability);
+    void setElement(String element);
+    void setAbilities(List<Ability> abilities);
+    void setLootTable(LootTable lootTable);
+    void setAIBehavior(String aiBehavior);
 }
